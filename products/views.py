@@ -2,6 +2,8 @@ from rest_framework import generics, filters, permissions
 from .models import Product, Category, Comment
 from .serializers import ProductSerializer, CategorySerializer, CommentSerializer
 from rest_framework.permissions import IsAdminUser
+from drf_yasg.utils import swagger_auto_schema
+from drf_yasg import openapi
 
 from rest_framework import generics
 
@@ -49,3 +51,20 @@ class CommentDetailView(generics.RetrieveUpdateDestroyAPIView):
         user = self.request.user
         return Comment.objects.filter(user=user)
 
+class ProductListView(generics.ListCreateAPIView):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+
+    @swagger_auto_schema(
+        tags=['products'],
+        operation_description="Productlar ro‘yxati"
+    )
+    def get(self, request, *args, **kwargs):
+        return super().get(request, *args, **kwargs)
+
+    @swagger_auto_schema(
+        tags=['products'],
+        operation_description="Yangi product qo‘shish"
+    )
+    def post(self, request, *args, **kwargs):
+        return super().post(request, *args, **kwargs)

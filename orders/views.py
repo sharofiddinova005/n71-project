@@ -1,3 +1,4 @@
+from drf_yasg.utils import swagger_auto_schema
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated, IsAdminUser
 from rest_framework.response import Response
@@ -58,3 +59,11 @@ class CancelOrderView(generics.DestroyAPIView):
         order.save()
         return Response({"message": "Order cancelled"})
 
+class CreateOrderView(generics.CreateAPIView):
+
+    @swagger_auto_schema(
+        tags=['orders'],
+        operation_description="Order yaratish"
+    )
+    def post(self, request, *args, **kwargs):
+        return super().post(request, *args, **kwargs)
