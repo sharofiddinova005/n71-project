@@ -36,11 +36,11 @@ schema_view = get_schema_view(
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/accounts/', include('accounts.urls')),
-    path('api/products/', include('products.urls')),
-    path('api/cart/', include('cart.urls')),
-    path('api/orders/', include('orders.urls')),
+    path('', include('accounts.urls')),
+    path('', include('products.urls')),
+    path('', include('cart.urls')),
+    path('', include('orders.urls')),
     # SWAGGER MANZILI:
-    path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='swagger-ui'),
+    path('', schema_view.with_ui('swagger', cache_timeout=0), name='swagger-ui'),
 ]
 
